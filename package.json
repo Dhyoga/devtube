@@ -1,0 +1,135 @@
+{
+    "name": "dev-tube",
+    "displayName": "DevTube",
+    "description": "YouTube video player for IDEs.",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "publisher": "dhyoga",
+    "icon": "media/youtube-icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/dhyoga/devtube"
+    },
+    "keywords": [
+        "youtube",
+        "video",
+        "player"
+    ],
+    "main": "./out/extension.js",
+    "activationEvents": [],
+    "contributes": {
+        "commands": [
+            {
+                "command": "devTube.addVideo",
+                "title": "Add Video",
+                "icon": "$(add)"
+            },
+            {
+                "command": "devTube.playVideoInTab",
+                "title": "Play in Tab (iframe)",
+                "icon": "$(play)"
+            },
+            {
+                "command": "devTube.playVideoInSidebar",
+                "title": "Play in Sidebar (yt-dlp)",
+                "icon": "$(split-vertical)"
+            },
+            {
+                "command": "devTube.deleteVideo",
+                "title": "Delete",
+                "icon": "$(trash)"
+            },
+            {
+                "command": "devTube.clearHistory",
+                "title": "Clear History",
+                "icon": "$(clear-all)"
+            },
+            {
+                "command": "devTube.searchHistory",
+                "title": "Search History",
+                "icon": "$(search)"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "devTube.addVideo",
+                    "when": "view == devTube.historyView",
+                    "group": "navigation"
+                },
+                {
+                    "command": "devTube.searchHistory",
+                    "when": "view == devTube.historyView",
+                    "group": "navigation"
+                },
+                {
+                    "command": "devTube.clearHistory",
+                    "when": "view == devTube.historyView"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "devTube.playVideoInTab",
+                    "when": "view == devTube.historyView && viewItem =~ /videoItem/",
+                    "group": "inline"
+                },
+                {
+                    "command": "devTube.playVideoInSidebar",
+                    "when": "view == devTube.historyView && viewItem =~ /videoItem/",
+                    "group": "inline"
+                },
+                {
+                    "command": "devTube.deleteVideo",
+                    "when": "view == devTube.historyView",
+                    "group": "inline"
+                }
+            ]
+        },
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "devTube",
+                    "title": "DevTube",
+                    "icon": "media/youtube-icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "devTube": [
+                {
+                    "type": "webview",
+                    "id": "devTube.youtubeView",
+                    "name": "Video Player",
+                    "icon": "media/youtube-icon.svg"
+                },
+                {
+                    "type": "tree",
+                    "id": "devTube.historyView",
+                    "name": "History & Playlists"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src",
+        "test": "vscode-test",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.90.0",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "20.x",
+        "@typescript-eslint/eslint-plugin": "^8.28.0",
+        "@typescript-eslint/parser": "^8.28.0",
+        "eslint": "^9.23.0",
+        "typescript": "^5.8.2",
+        "@vscode/test-cli": "^0.0.10",
+        "@vscode/test-electron": "^2.4.1"
+    }
+}
