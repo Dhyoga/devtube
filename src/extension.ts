@@ -175,6 +175,14 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     provider.handleSearch(videoId);
   }));
 
+  context.subscriptions.push(vscode.commands.registerCommand('devTube.playPlaylistInSidebar', async (item?: HistoryItem) => {
+    const playlistId = typeof item === 'string' ? item : item?.id;
+    if (!playlistId) return;
+
+    await vscode.commands.executeCommand('devTube.youtubeView.focus');
+    provider.handleSearch('https://www.youtube.com/playlist?list=' + playlistId);
+  }));
+
   context.subscriptions.push(vscode.commands.registerCommand('devTube.deleteVideo', async (item: HistoryItem) => {
     if (item) {
       await historyProvider.deleteVideo(item.id);

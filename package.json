@@ -1,5 +1,5 @@
 {
-    "name": "dev-tube",
+    "name": "devtube",
     "displayName": "DevTube",
     "description": "YouTube video player for IDEs.",
     "version": "1.0.0",
@@ -50,6 +50,11 @@
                 "command": "devTube.searchHistory",
                 "title": "Search History",
                 "icon": "$(search)"
+            },
+            {
+                "command": "devTube.playPlaylistInSidebar",
+                "title": "Play this playlist",
+                "icon": "$(play)"
             }
         ],
         "menus": {
@@ -83,6 +88,11 @@
                 {
                     "command": "devTube.deleteVideo",
                     "when": "view == devTube.historyView",
+                    "group": "inline"
+                },
+                {
+                    "command": "devTube.playPlaylistInSidebar",
+                    "when": "view == devTube.historyView && viewItem == 'playlistItem'",
                     "group": "inline"
                 }
             ]
